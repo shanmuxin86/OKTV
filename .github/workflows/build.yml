@@ -83,10 +83,10 @@ jobs:
           - leanbackArmeabi_v7aFongmiDebug
           - leanbackArmeabi_v7aHisenseDebug
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -94,12 +94,15 @@ jobs:
       # Chaquopy 15.0.1 / Python 3.8: pip requirements + bytecode
       # compilation run on the build machine and need Python 3.8.
       - name: Set up Python 3.8
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.8'
 
+      # v4: default packages no longer include the removed 'tools'
+      # package (v3 default 'tools platform-tools' fails on current
+      # cmdline-tools with "Failed to find package 'tools'").
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install SDK packages
         run: |
@@ -107,7 +110,7 @@ jobs:
           yes | sdkmanager --licenses || true
 
       - name: Set up Gradle 8.7
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           # Quotes required: YAML would otherwise read 8.7 as a number.
           # Gradle 8.7 is AGP 8.5.2's minimum/default version.
@@ -129,7 +132,18 @@ jobs:
       #     ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
 
       - name: Build ${{ matrix.variant }}
-        run: gradle assemble${{ matrix.variant }} --stacktrace
+        # On failure, surface key Gradle error lines as ::error::
+        # annotations so they are visible on the public run page
+        # without opening the (sign-in-only) job log.
+        run: |
+          set -o pipefail
+          gradle assemble${{ matrix.variant }} --stacktrace 2>&1 | tee build.log || {
+            echo "::error::Build ${{ matrix.variant }} failed; key error lines follow"
+            grep -E '^(e:|error:|FAILURE:|What went wrong:|Execution failed|> Task .* FAILED)' build.log | head -n 30 | while IFS= read -r line; do echo "::error::${line:0:500}"; done
+            echo "::error::--- last 20 lines of build log ---"
+            tail -n 20 build.log | while IFS= read -r line; do echo "::error::${line:0:500}"; done
+            exit 1
+          }
 
       - name: Rename APK
         run: |
@@ -140,7 +154,7 @@ jobs:
           ls -la dist/
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: oktv-5.1.6-${{ matrix.variant }}
           path: dist/*.apk
@@ -156,13 +170,13 @@ jobs:
       contents: write
     steps:
       - name: Download all APK artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
 
       - name: Publish Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: dist/*.apk
           generate_release_notes: true
