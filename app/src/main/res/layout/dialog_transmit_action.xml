@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp">
+        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?android:textColorPrimary" android:gravity="center" android:id="@id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/transmit_title" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp">
+        <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textColor="@color/control" android:ellipsize="marquee" android:id="@id/apk" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/transmit_apk" android:singleLine="true" android:layout_weight="1.0" style="?materialButtonOutlinedStyle" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp">
+        <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textColor="@color/control" android:ellipsize="marquee" android:id="@id/vodConfig" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/transmit_vod_config" android:singleLine="true" android:layout_weight="1.0" style="?materialButtonOutlinedStyle" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp">
+        <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textColor="@color/control" android:ellipsize="marquee" android:id="@id/wallConfig" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/transmit_wall_config" android:singleLine="true" android:layout_weight="1.0" style="?materialButtonOutlinedStyle" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textColor="@color/control" android:ellipsize="marquee" android:id="@id/pushRestore" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/transmit_push_restore" android:singleLine="true" android:layout_weight="1.0" style="?materialButtonOutlinedStyle" />
+    </LinearLayout>
+</LinearLayout>

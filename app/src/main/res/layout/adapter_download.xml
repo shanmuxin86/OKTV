@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@drawable/shape_download_list" android:layout_width="match_parent" android:layout_height="80.0dp" android:layout_margin="8.0dp" android:foreground="@drawable/shape_download"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.imageview.ShapeableImageView android:id="@id/image" android:layout_width="80.0dp" android:layout_height="60.0dp" android:layout_marginEnd="12.0dp" app:shapeAppearanceOverlay="@style/Vod.Grid" />
+        <LinearLayout android:orientation="vertical" android:padding="4.0dp" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="4.0">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="start|top" android:id="@id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="4.0" />
+            </LinearLayout>
+            <ProgressBar android:id="@id/progress" android:layout_width="match_parent" android:layout_height="2.0dp" android:layout_marginTop="8.0dp" android:max="100" android:progress="0" android:progressBackgroundTint="@color/blue_100" style="?android:progressBarStyleHorizontal" />
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="start|top" android:id="@id/remark" android:layout_width="0.0dp" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="1.0" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="end" android:id="@id/size" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="100M" android:singleLine="true" android:layout_weight="2.0" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <com.google.android.material.imageview.ShapeableImageView android:id="@id/delete" android:background="@color/black_50" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_action_delete" android:scaleType="center" app:shapeAppearanceOverlay="@style/Vod.Grid.Large" />
+</RelativeLayout>

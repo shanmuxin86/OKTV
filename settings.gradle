@@ -1,0 +1,46 @@
+// OKTV 5.1.6 rebuild — settings.gradle.
+// Flavour/module layout follows the upstream anchor FongMi/TV 0848ae16
+// (2026-01-28, 5.1.6/516), settings.gradle verbatim, except
+// rootProject.name stays "OKTV" (upstream: "TV").
+// Phase 2 (2026-12-08): added jitpack + flatDir ($rootDir/app/libs) +
+// 4thline.org/m2 repositories and the ':catvod' ':chaquo' ':quickjs'
+// module includes. Those three modules were restored from the anchor
+// (GitHub source tarball, see RESTORE-PHASE2-MODULES.md §0) and now exist.
+// Wiring (2026-12-08, user decision: project dependencies, modules'
+// minSdk lowered 24 -> 23): also include ':forcetech' ':jianpian'
+// ':thunder' ':tvbus' ':hook' — each is imported by :app Java code
+// (see RESTORE-PHASE2-MODULES.md §9). ':zlive' is NOT included: no :app
+// Java/manifest reference to com.east.android.zlive was found, so it is
+// left unwired (its minSdk was still lowered to 23 for consistency).
+// 'other/' has no build.gradle and is not a Gradle module; 'pyramid/' and
+// 'youtube/' are README-only placeholders, not wired.
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        google()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+        google()
+        flatDir { dirs "$rootDir/app/libs" }
+        maven { url "https://jitpack.io" }
+        maven {
+            url "http://4thline.org/m2"
+            allowInsecureProtocol = true
+        }
+    }
+}
+include ':app'
+include ':catvod'
+include ':chaquo'
+include ':quickjs'
+include ':forcetech'
+include ':jianpian'
+include ':thunder'
+include ':tvbus'
+include ':hook'
+rootProject.name = "OKTV"

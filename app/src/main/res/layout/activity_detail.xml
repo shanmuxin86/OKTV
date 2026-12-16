@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <com.fongmi.android.tv.ui.custom.ProgressLayout android:id="@id/progressLayout" android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.google.android.material.imageview.ShapeableImageView android:id="@id/pic" android:layout_width="120.0dp" android:layout_height="168.0dp" android:layout_marginTop="16.0dp" android:scaleType="centerCrop" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" app:shapeAppearance="@style/Vod.Grid" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:minHeight="168.0dp" android:layout_marginEnd="16.0dp" android:layout_toEndOf="@id/pic">
+                <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/white" android:ellipsize="end" android:id="@id/name" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/white" android:id="@id/director" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:singleLine="true" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/white" android:id="@id/site" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:singleLine="true" />
+            </LinearLayout>
+            <TextView android:textSize="14.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:maxLines="2" android:layout_below="@id/info" android:lineSpacingExtra="4.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+            <androidx.recyclerview.widget.RecyclerView android:orientation="horizontal" android:id="@id/flag" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_below="@id/content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+            <androidx.recyclerview.widget.RecyclerView android:orientation="vertical" android:id="@id/episode" android:padding="8.0dp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/flag" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        </com.fongmi.android.tv.ui.custom.ProgressLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OKTV 5.1.6 rebuild — app/src/mobile/AndroidManifest.xml.
+     Source: FongMi/TV 0848ae16 app/src/mobile/AndroidManifest.xml, verbatim,
+     except the OKTV-only additions marked below (DownloadActivity, MangaActivity,
+     DownloadService, DLNARendererService, ftp scheme), taken from the apktool-decoded
+     mobile 5.1.6 APK manifest (~/workspace/rea-apk/apk-manifest.xml).
+     app/src/main/AndroidManifest.xml was split 2026-12-08 (see
+     RESTORE-PHASE2-RES-MANIFEST.md §5/§7): it is now the upstream main manifest
+     + shared OKTV items; mobile-only components live only here. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application>
+
+        <activity
+            android:name=".ui.activity.HomeActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|uiMode|orientation"
+            android:exported="true"
+            android:screenOrientation="fullUser"
+            android:theme="@style/Theme.Splash"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/x-bittorrent" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="smb" />
+                <data android:scheme="rtmp" />
+                <data android:scheme="rtsp" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+            <!-- OKTV: ftp scheme added per APK manifest (upstream has no ftp here;
+                 both mobile and leanback APK manifests list ftp first in this filter). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="ftp" />
+                <data android:scheme="ed2k" />
+                <data android:scheme="magnet" />
+                <data android:scheme="thunder" />
+                <data android:scheme="jianpian" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.activity.SearchActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:screenOrientation="fullUser"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name=".ui.activity.FileActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:screenOrientation="fullUser" />
+
+        <activity
+            android:name=".ui.activity.FolderActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:screenOrientation="fullUser" />
+
+        <activity
+            android:name=".ui.activity.HistoryActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:screenOrientation="fullUser" />
+
+        <activity
+            android:name=".ui.activity.KeepActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:screenOrientation="fullUser" />
+
+        <activity
+            android:name=".ui.activity.LiveActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|uiMode|orientation"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensorLandscape"
+            android:supportsPictureInPicture="true" />
+
+        <activity
+            android:name=".ui.activity.ScanActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:screenOrientation="fullUser" />
+
+        <activity
+            android:name=".ui.activity.VideoActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|uiMode|orientation"
+            android:launchMode="singleTop"
+            android:screenOrientation="fullUser"
+            android:supportsPictureInPicture="true" />
+
+        <!-- OKTV-only (not in upstream 0848ae16; attributes verbatim from the
+             apktool-decoded mobile APK manifest ~/workspace/rea-apk/apk-manifest.xml):
+             DownloadActivity and MangaActivity have Java source in app/src/mobile/java
+             (restored 2026-12-08 from JADX full decompile; MangaActivity verified as
+             an empty shell in the dex). DownloadService restored 2026-12-08 from
+             JADX full decompile (service/DownloadService.java). DLNARendererService is declared in the upstream
+             leanback manifest and in the mobile APK, but not in the upstream mobile
+             manifest; added here per APK evidence — origin uncertain (OKTV addition or
+             library manifest), recheck at build time. -->
+        <activity
+            android:name=".ui.activity.DownloadActivity"
+            android:configChanges="screenLayout|screenSize|smallestScreenSize"
+            android:screenOrientation="fullUser" />
+
+        <activity
+            android:name=".ui.activity.MangaActivity"
+            android:configChanges="screenLayout|screenSize|smallestScreenSize"
+            android:screenOrientation="fullUser" />
+
+        <service
+            android:name="com.fongmi.android.tv.service.DownloadService"
+            android:exported="false" />
+
+        <service
+            android:name="com.android.cast.dlna.dmr.DLNARendererService"
+            android:exported="false"
+            android:foregroundServiceType="remoteMessaging" />
+
+        <receiver
+            android:name=".receiver.ShortcutReceiver"
+            android:exported="false" />
+
+        <service
+            android:name="com.android.cast.dlna.dmc.DLNACastService"
+            android:exported="false" />
+
+        <!-- OKTV-only (not in upstream 0848ae16, not in the APK manifest):
+             register the mobile-only DownloadInitializer with androidx.startup.
+             tools:node="merge" merges this meta-data into the InitializationProvider
+             declared in app/src/main/AndroidManifest.xml (same pattern as the
+             Startup entry there). The initializer mirrors the dex mobile Startup
+             block that initialises the JeffMony VideoDownloader
+             (see app/src/mobile/java/com/fongmi/android/tv/DownloadInitializer.java).
+             Leanback has neither the class nor this entry. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="com.fongmi.android.tv.DownloadInitializer"
+                android:value="androidx.startup" />
+        </provider>
+
+    </application>
+</manifest>

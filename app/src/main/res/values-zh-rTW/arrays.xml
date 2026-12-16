@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="doh_name">
+        <item>系統</item>
+        <item>騰訊</item>
+        <item>阿里</item>
+        <item>360</item>
+    </string-array>
+    <string-array name="doh_url">
+        <item></item>
+        <item>https://doh.pub/dns-query</item>
+        <item>https://dns.alidns.com/dns-query</item>
+        <item>https://doh.360.cn/dns-query</item>
+    </string-array>
+    <string-array name="exo_controls_playback_speeds">
+        <item>0.25 倍</item>
+        <item>0.5 倍</item>
+        <item>0.75 倍</item>
+        <item>正常</item>
+        <item>1.25 倍</item>
+        <item>1.5 倍</item>
+        <item>2 倍</item>
+    </string-array>
+    <string-array name="select_background">
+        <item>關閉</item>
+        <item>開啟</item>
+        <item>子母畫面</item>
+    </string-array>
+    <string-array name="select_backup">
+        <item>自動</item>
+        <item>手動</item>
+    </string-array>
+    <string-array name="select_caption">
+        <item>預設</item>
+        <item>系統</item>
+    </string-array>
+    <string-array name="select_config_cache">
+        <item>關閉</item>
+        <item>12小時</item>
+        <item>24小時</item>
+    </string-array>
+    <string-array name="select_danmu_control">
+        <item>行數</item>
+        <item>時間</item>
+    </string-array>
+    <string-array name="select_danmu_speed">
+        <item>超慢</item>
+        <item>慢</item>
+        <item>適中</item>
+        <item>快</item>
+    </string-array>
+    <string-array name="select_decode">
+        <item>軟解</item>
+        <item>硬解</item>
+    </string-array>
+    <string-array name="select_episode">
+        <item>單行</item>
+        <item>多行</item>
+    </string-array>
+    <string-array name="select_flag">
+        <item>全自動</item>
+        <item>手動</item>
+        <item>半自動</item>
+    </string-array>
+    <string-array name="select_fullscreen_menu_key">
+        <item>控製欄</item>
+        <item>選集</item>
+    </string-array>
+    <string-array name="select_home_menu_key">
+        <item>選項彈窗</item>
+        <item>切換站源</item>
+        <item>切換線路</item>
+        <item>直播頁面</item>
+        <item>歷史頁面</item>
+        <item>搜索頁面</item>
+        <item>推送頁面</item>
+        <item>投屏頁面</item>
+        <item>收藏頁面</item>
+        <item>設置頁面</item>
+    </string-array>
+    <string-array name="select_home_recommend">
+        <item>播放歷史</item>
+        <item>站點推薦</item>
+    </string-array>
+    <string-array name="select_home_ui">
+        <item>簡潔風格</item>
+        <item>TVBox風格</item>
+    </string-array>
+    <string-array name="select_language">
+        <item>英文</item>
+        <item>簡體中文</item>
+        <item>繁體中文</item>
+    </string-array>
+    <string-array name="select_player">
+        <item>系統</item>
+        <item>IJK</item>
+        <item>EXO</item>
+    </string-array>
+    <string-array name="select_quality">
+        <item>低</item>
+        <item>中</item>
+        <item>高</item>
+    </string-array>
+    <string-array name="select_reset">
+        <item>刷新</item>
+        <item>重播</item>
+    </string-array>
+    <string-array name="select_scale">
+        <item>原始</item>
+        <item>16:9</item>
+        <item>4:3</item>
+        <item>填充</item>
+        <item>裁剪</item>
+    </string-array>
+    <string-array name="select_search_ui">
+        <item>橫向</item>
+        <item>縱向</item>
+    </string-array>
+    <string-array name="select_size">
+        <item>小</item>
+        <item>中</item>
+        <item>大</item>
+        <item>特大</item>
+    </string-array>
+    <string-array name="select_small_window_back_key">
+        <item>返回</item>
+        <item>焦點移動</item>
+    </string-array>
+    <string-array name="select_track">
+        <item>選擇音軌</item>
+        <item>選擇視軌</item>
+        <item>選擇字幕</item>
+    </string-array>
+</resources>

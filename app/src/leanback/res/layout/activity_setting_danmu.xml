@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Restored from the leanback 5.1.6 APK (leanback-arm64_v8a, SHA256
+     72f3c12935852d35f4eeb28534e6a4e2d0bf29ac481c75f8383dd753b1d120e1) via apktool 3.0.3 decode.
+     NOT upstream FongMi/TV source: upstream leanback res (anchor 0848ae16) has no such layout
+     (TV splits settings into 5 Activities; OKTV-branch-only). apktool output is a
+     reconstruction of the compiled layout, not the original source; structure kept as
+     decoded, only this header added. -->
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:keepScreenOn="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:id="@id/danmuLoad" android:background="@drawable/selector_item" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_danmu_load" android:layout_marginEnd="16.0dp" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:gravity="end" android:id="@id/danmuLoadText" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/danmuSpeed" android:background="@drawable/selector_item" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_danmu_speed" android:layout_marginEnd="16.0dp" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:gravity="end" android:id="@id/danmuSpeedText" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/danmuSize" android:background="@drawable/selector_item" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_danmu_size" android:layout_marginEnd="16.0dp" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:gravity="end" android:id="@id/danmuSizeText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/times" android:layout_marginStart="4.0dp" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/danmuLine" android:background="@drawable/selector_item" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_danmu_line" android:layout_marginEnd="16.0dp" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:gravity="end" android:id="@id/danmuLineText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/lines" android:layout_marginStart="4.0dp" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/danmuAlpha" android:background="@drawable/selector_item" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_danmu_alpha" android:layout_marginEnd="16.0dp" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:gravity="end" android:id="@id/danmuAlphaText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="%" android:layout_marginStart="4.0dp" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/danmuControl" android:background="@drawable/selector_item" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_danmu_control" android:layout_marginEnd="16.0dp" />
+            <TextView android:textSize="18.0sp" android:textColor="@color/white" android:gravity="end" android:id="@id/danmuControlText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

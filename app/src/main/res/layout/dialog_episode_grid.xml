@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp">
+        <TextView android:textSize="16.0sp" android:textColor="?android:textColorPrimary" android:gravity="left" android:id="@id/episode" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/detail_episode" android:layout_weight="1.0" />
+        <TextView android:textSize="16.0sp" android:textColor="?android:textColorPrimary" android:gravity="right" android:id="@id/download" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/detail_download_list" android:layout_weight="1.0" app:drawableEndCompat="@drawable/ic_download_more" />
+    </LinearLayout>
+    <com.google.android.material.tabs.TabLayout android:id="@id/tabs" android:background="@color/transparent" android:layout_width="match_parent" android:layout_height="32.0dp" android:layout_marginTop="8.0dp" app:tabIndicatorAnimationMode="elastic" app:tabIndicatorColor="?colorControlActivated" app:tabIndicatorFullWidth="false" app:tabIndicatorHeight="2.0dp" app:tabMode="scrollable" app:tabSelectedTextColor="?colorControlActivated" app:tabTextColor="@color/grey_500" />
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/pager" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

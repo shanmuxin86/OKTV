@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@color/black_20" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:id="@id/top" android:paddingLeft="8.0dp" android:paddingTop="4.0dp" android:paddingRight="8.0dp" android:paddingBottom="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="8.0dp" android:paddingVertical="4.0dp">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/back" android:background="?selectableItemBackgroundBorderless" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_control_back" android:scaleType="center" />
+        <LinearLayout android:orientation="vertical" android:paddingTop="8.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="8.0dp" android:paddingEnd="8.0dp">
+            <TextView android:textSize="14.0sp" android:textColor="@color/white" android:ellipsize="marquee" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/size" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/cast" android:background="?selectableItemBackgroundBorderless" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_control_cast" android:scaleType="center" />
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/info" android:background="?selectableItemBackgroundBorderless" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_control_info" android:scaleType="center" />
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/keep" android:background="?selectableItemBackgroundBorderless" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_control_keep_off" android:scaleType="center" />
+            <androidx.appcompat.widget.AppCompatImageView android:id="@id/setting" android:background="?selectableItemBackgroundBorderless" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_control_setting" android:scaleType="center" />
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/batteryInfo" android:layout_width="48.0dp" android:layout_height="48.0dp">
+                <androidx.appcompat.widget.AppCompatImageView android:id="@id/battery" android:background="?selectableItemBackgroundBorderless" android:layout_width="22.0dp" android:layout_height="18.0dp" android:layout_marginTop="3.0dp" android:src="@drawable/ic_battery_full" android:scaleType="center" />
+                <TextView android:textSize="8.0sp" android:textColor="@color/white" android:id="@id/time" android:background="?selectableItemBackgroundBorderless" android:layout_width="24.0dp" android:layout_height="wrap_content" android:layout_marginTop="-4.0dp" android:maxLength="5" android:layout_marginStart="1.0dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center" android:orientation="horizontal" android:id="@id/center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/prev" android:background="@drawable/shape_control" android:visibility="gone" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/exo_icon_previous" />
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/play" android:background="@drawable/shape_control" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/exo_icon_play" android:layout_marginStart="40.0dp" android:layout_marginEnd="40.0dp" />
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/next" android:background="@drawable/shape_control" android:visibility="gone" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/exo_icon_next" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+    <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="4.0dp" android:layout_alignParentStart="true">
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/danmu" android:background="?selectableItemBackgroundBorderless" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_control_danmu_on" android:scaleType="center" />
+        <androidx.appcompat.widget.AppCompatImageView android:id="@id/danmuSetting" android:background="?selectableItemBackgroundBorderless" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_control_danmu_setting" android:scaleType="center" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+    <include android:id="@id/right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginEnd="8.0dp" android:layout_alignParentEnd="true" layout="@layout/view_control_right" />
+    <LinearLayout android:orientation="vertical" android:id="@id/bottom" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+        <androidx.recyclerview.widget.RecyclerView android:orientation="horizontal" android:id="@id/parse" android:padding="8.0dp" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+            <com.fongmi.android.tv.ui.custom.CustomSeekView android:id="@id/seek" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <ImageView android:id="@id/full" android:background="?selectableItemBackgroundBorderless" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_control_full" android:layout_marginStart="8.0dp" />
+        </LinearLayout>
+        <include android:id="@id/action" android:layout_width="match_parent" android:layout_height="wrap_content" layout="@layout/view_control_vod_action" />
+    </LinearLayout>
+</RelativeLayout>

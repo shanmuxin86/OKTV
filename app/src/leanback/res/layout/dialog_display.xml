@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OKTV 5.1.6: restored verbatim from leanback-arm64_v8a 5.1.6 APK (SHA256 72f3c129...) apktool 3.0.3 decoded tree, 2026-12-10. Only this comment added; body byte-identical to the decoded file. Upstream anchor 0848ae16 has no leanback dialog_*/adapter_* layouts for these Setting dialogs (TV settings dialogs are OKTV-branch-only). -->
+<LinearLayout android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.fongmi.android.tv.ui.custom.CustomRecyclerView android:id="@id/recycler" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" app:maxHeight="264.0dp" />
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OKTV 5.1.6: restored verbatim from leanback-arm64_v8a 5.1.6 APK (SHA256 72f3c129...) apktool 3.0.3 decoded tree, 2026-12-10. Only this comment added; body byte-identical to the decoded file. Upstream anchor 0848ae16 has no leanback dialog_*/adapter_* layouts for these Setting dialogs (TV settings dialogs are OKTV-branch-only). -->
+<FrameLayout android:padding="48.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.slider.Slider android:id="@id/slider" android:layout_width="match_parent" android:layout_height="wrap_content" android:stepSize="5.0" android:valueFrom="10" android:valueTo="100" app:thumbColor="@color/blue_500" app:trackColorActive="@color/blue_500" app:trackColorInactive="@color/blue_50" />
+</FrameLayout>

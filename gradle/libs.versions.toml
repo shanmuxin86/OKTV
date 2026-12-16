@@ -1,0 +1,138 @@
+# Version catalog for the OKTV 5.1.6 rebuild.
+# All library versions are pinned to the upstream anchor FongMi/TV commit
+# 0848ae16a1f99bc1360d285c23df3bfdf63567fe (2026-01-28, 5.1.6/516):
+#   root build.gradle project.ext (gson/glide/media3/okhttp) and
+#   app/build.gradle dependencies. Do NOT copy FongMi/TV 5.9.3's versions
+#   (SDK 37 era). SDK numbers: minSdk 23 (upstream anchor is 24; OKTV
+#   branch lowered it to 23) and targetSdk 28 stay pinned to the decoded
+#   5.1.6 APK. compileSdk was 36 in the APK/anchor but is 34 since
+#   2026-12-15: user chose Chaquopy 15.0.1 + Python 3.8 + minSdk 23
+#   (option 3), which caps AGP at 8.5.2, and AGP 8.5 supports at most
+#   API 34. See RESTORE-5.1.6.md §9.29.
+[versions]
+agp = "8.5.2"
+minSdk = "23"
+targetSdk = "28"
+compileSdk = "34"
+buildTools = "34.0.0"
+gson = "2.13.2"
+glide = "5.0.5"
+# media3 was 1.9.1 (upstream anchor ext pin, but upstream declares NO media3
+# dependency: it vendored AARs into app/libs, gitignored via "*.aar" /
+# "lib-*.aar", so the anchor tree cannot build media3 from coordinates).
+# 1.9.1 is minCompileSdk=35 and fails checkAarMetadata under compileSdk 34;
+# 1.4.1 is the last compileSdk-34 line. User chose option A on 2026-12-16
+# (downgrade deps to compileSdk-34-compatible versions). Evidence:
+# ~/workspace/proactivity/oktv-deps-audit-2026-12-15.md §6, RESTORE §9.30.
+media3 = "1.4.1"
+okhttp = "5.3.2"
+appcompat = "1.7.1"
+# Was 1.2.0 (anchor); 1.2.0 requires compileSdk 35 / AGP 8.6.0. 1.0.1 is the
+# highest stable with metadata <= 34 (31/1.0.0). User option A, 2026-12-16.
+core-splashscreen = "1.0.1"
+media = "1.7.1"
+palette = "1.0.0"
+# Was 1.4.0 (anchor); 1.4.0 requires compileSdk 35. 1.3.2 is the highest
+# stable with metadata <= 34 (33/1.0.0). User option A, 2026-12-16.
+recyclerview = "1.3.2"
+room = "2.8.4"
+# Was 1.2.0 (anchor); 1.2.0 requires compileSdk 35 / AGP 8.6.0. 1.1.0 has no
+# aar-metadata (check does not block). User option A, 2026-12-16.
+swiperefreshlayout = "1.1.0"
+viewpager2 = "1.1.0"
+customactivityoncrash = "2.4.0"
+lottie = "6.7.1"
+materialdesigncolors = "1.0.0"
+textdrawable = "1.0.3"
+librtmp = "v3.2.0.m2"
+newpipeextractor = "v0.25.1"
+material = "1.13.0"
+permissionx = "1.8.1"
+jetty = "8.1.21.v20160908"
+cling = "2.1.1"
+eventbus = "3.3.1"
+nanohttpd = "2.3.1"
+simplexml = "2.7.1"
+gifdrawable = "1.2.30"
+# Was 1.2.0 (anchor); 1.2.0 + leanback-grid 1.0.0 require compileSdk 35 /
+# AGP 8.6.0. Chosen 1.2.0-alpha04 (metadata 34/1.0.0, transitive
+# leanback-grid 1.0.0-alpha03 at 34 and recyclerview 1.3.2, matching the
+# downgrade set) over stable 1.0.0 (2018, no metadata, largest behaviour
+# gap vs the APK's 1.2.0): alpha04 is a pre-release of the same line the APK
+# ships, same class count (739), closest API/behaviour. User option A,
+# 2026-12-16; reversible if TV focus regression appears. See RESTORE §9.30.
+leanback = "1.2.0-alpha04"
+autosize = "1.2.1"
+biometric = "1.1.0"
+flexbox = "3.0.0"
+zxing = "4.3.0"
+desugar = "2.1.5"
+# OKTV-only (not upstream 5.1.6): JeffMony VideoDownloader, the download engine
+# used by the mobile-only DownloadActivity/Adapter/Service (restored from dex).
+# Version 5.8.0: see JADX-FULL-DECOMPILE.md §9 / RESTORE-5.1.6.md for the
+# version evidence — dex is consistent with the 5.6–5.8 public API (isPendingTask
+# covers PENDING||PREPARE, i.e. >= 5.6.0); 5.8.0 is the last 5.x tag and matches
+# the README-documented version. No tagged version has the dex's 3-arg
+# VideoTaskItem constructor / public fields — those are R8 artefacts of a
+# vendored build (see the docs); the restored code uses the 4-arg constructor.
+videodownloader = "5.8.0"
+
+[libraries]
+appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "core-splashscreen" }
+media = { module = "androidx.media:media", version.ref = "media" }
+palette = { module = "androidx.palette:palette", version.ref = "palette" }
+recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+swiperefreshlayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "swiperefreshlayout" }
+viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref = "viewpager2" }
+customactivityoncrash = { module = "cat.ereza:customactivityoncrash", version.ref = "customactivityoncrash" }
+lottie = { module = "com.airbnb.android:lottie", version.ref = "lottie" }
+materialdesigncolors = { module = "com.github.bassaer:materialdesigncolors", version.ref = "materialdesigncolors" }
+glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+glide-annotations = { module = "com.github.bumptech.glide:annotations", version.ref = "glide" }
+glide-avif = { module = "com.github.bumptech.glide:avif-integration", version.ref = "glide" }
+glide-okhttp3 = { module = "com.github.bumptech.glide:okhttp3-integration", version.ref = "glide" }
+glide-compiler = { module = "com.github.bumptech.glide:compiler", version.ref = "glide" }
+textdrawable = { module = "com.github.jahirfiquitiva:TextDrawable", version.ref = "textdrawable" }
+librtmp = { module = "com.github.mcxinyu:LibRtmp-Client-for-Android", version.ref = "librtmp" }
+newpipeextractor = { module = "com.github.teamnewpipe:NewPipeExtractor", version.ref = "newpipeextractor" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+permissionx = { module = "com.guolindev.permissionx:permissionx", version.ref = "permissionx" }
+jetty-client = { module = "org.eclipse.jetty:jetty-client", version.ref = "jetty" }
+jetty-server = { module = "org.eclipse.jetty:jetty-server", version.ref = "jetty" }
+jetty-servlet = { module = "org.eclipse.jetty:jetty-servlet", version.ref = "jetty" }
+cling-core = { module = "org.fourthline.cling:cling-core", version.ref = "cling" }
+cling-support = { module = "org.fourthline.cling:cling-support", version.ref = "cling" }
+eventbus = { module = "org.greenrobot:eventbus", version.ref = "eventbus" }
+eventbus-processor = { module = "org.greenrobot:eventbus-annotation-processor", version.ref = "eventbus" }
+nanohttpd = { module = "org.nanohttpd:nanohttpd", version.ref = "nanohttpd" }
+simplexml = { module = "org.simpleframework:simple-xml", version.ref = "simplexml" }
+gifdrawable = { module = "pl.droidsonroids.gif:android-gif-drawable", version.ref = "gifdrawable" }
+leanback = { module = "androidx.leanback:leanback", version.ref = "leanback" }
+autosize = { module = "com.github.JessYanCoding:AndroidAutoSize", version.ref = "autosize" }
+biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
+flexbox = { module = "com.google.android.flexbox:flexbox", version.ref = "flexbox" }
+zxing = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxing" }
+desugar = { module = "com.android.tools:desugar_jdk_libs_nio", version.ref = "desugar" }
+# OKTV-only, mobile flavor only (see app/build.gradle). JitPack coordinate
+# com.github.JeffMony:VideoDownloader:5.8.0; repository jitpack is already
+# declared in settings.gradle. Transitive: com.github.JeffMony:JeffM3U8Lib:1.2.0.
+videodownloader = { module = "com.github.JeffMony:VideoDownloader", version.ref = "videodownloader" }
+# Media3 1.4.1 (see [versions] media3 note). Declared modules = direct imports
+# (exoplayer/ui/datasource-okhttp) + the four protocol modules the APK dex
+# contains and DefaultMediaSourceFactory loads by reflection
+# (Hls/Dash/Rtsp/Ss MediaSource$Factory present in dex). common, container,
+# database, datasource, decoder, extractor come transitively via
+# media3-exoplayer (audit §6.1, .module verified).
+media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+media3-ui = { module = "androidx.media3:media3-ui", version.ref = "media3" }
+media3-datasource-okhttp = { module = "androidx.media3:media3-datasource-okhttp", version.ref = "media3" }
+media3-exoplayer-hls = { module = "androidx.media3:media3-exoplayer-hls", version.ref = "media3" }
+media3-exoplayer-dash = { module = "androidx.media3:media3-exoplayer-dash", version.ref = "media3" }
+media3-exoplayer-rtsp = { module = "androidx.media3:media3-exoplayer-rtsp", version.ref = "media3" }
+media3-exoplayer-smoothstreaming = { module = "androidx.media3:media3-exoplayer-smoothstreaming", version.ref = "media3" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }

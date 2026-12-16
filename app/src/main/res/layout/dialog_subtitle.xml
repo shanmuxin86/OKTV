@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/large" android:background="?selectableItemBackgroundBorderless" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_subtitle_large" android:layout_marginEnd="8.0dp" />
+    <ImageView android:id="@id/small" android:background="?selectableItemBackgroundBorderless" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_subtitle_small" android:layout_marginEnd="8.0dp" />
+    <ImageView android:id="@id/up" android:background="?selectableItemBackgroundBorderless" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_subtitle_up" android:layout_marginEnd="8.0dp" />
+    <ImageView android:id="@id/down" android:background="?selectableItemBackgroundBorderless" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_subtitle_down" android:layout_marginEnd="8.0dp" />
+    <ImageView android:id="@id/reset" android:background="?selectableItemBackgroundBorderless" android:padding="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_subtitle_reset" />
+</LinearLayout>

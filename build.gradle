@@ -1,0 +1,29 @@
+// Top-level build file for the OKTV 5.1.6 stable branch rebuild.
+// Baseline is the 5.1.6 APK (com.fongmi.android.tv, 516), NOT FongMi/TV 5.9.3.
+// See README.md and DIFF-5.1.6-vs-5.9.3.md for the fork direction.
+// Toolchain downgrade (user decision 2026-12-15, option 3): keep minSdk 23
+// and align the Python runtime with the APK (3.8). That requires Chaquopy
+// 15.0.1 (Python 3.8-3.12, minSdk >= 21, AGP 7.0-8.5), so AGP is pinned to
+// the last 8.5 patch, 8.5.2, instead of the upstream anchor's 8.13.2 /
+// Chaquopy 17.0.0. AGP 8.5 supports at most API 34, hence compileSdk 34
+// project-wide (app targetSdk stays 28, minSdk stays 23). See
+// RESTORE-5.1.6.md §9.29 / JADX-FULL-DECOMPILE.md §25.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false // was 8.13.2 (upstream anchor 0848ae16); downgraded for Chaquopy 15.0.1, see above
+    id 'com.android.library' version '8.5.2' apply false // was 8.13.2; needed by :catvod/:chaquo/:quickjs library modules
+    id 'com.chaquo.python' version '15.0.1' apply false // was 17.0.0; 15.0.1 is the last 15.0 patch (Python 3.8.18 runtime)
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
+
+// Upstream anchor 0848ae16 project.ext, verbatim.
+// Cross-checked 2026-12-08 against gradle/libs.versions.toml — identical:
+// gson 2.13.2, glide 5.0.5, media3 1.9.1, okhttp 5.3.2.
+project.ext {
+    gsonVersion = '2.13.2'
+    glideVersion = '5.0.5'
+    media3Version = '1.9.1'
+    okhttpVersion = '5.3.2'
+}

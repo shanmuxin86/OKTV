@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  OKTV: leanback flavor-only id definitions (2026-12-09).
+  The 4 restored leanback layouts (activity_setting_danmu/custom,
+  activity_history) reference these 29 ids via @id/ but no @+id/
+  definition existed anywhere in the project, so aapt would report
+  "resource id/xxx not found" at link time.
+  2026-12-10: +2 ids (check, select) for the restored dialog adapters
+  adapter_display.xml / adapter_buttons.xml (home display options and
+  home buttons dialogs); 31 ids in total now.
+  Source: leanback-arm64_v8a 5.1.6 APK (SHA256 72f3c129...) apktool 3.0.3
+  decoded res/values/ids.xml; only these ids are copied here, in
+  the decoded ids.xml order. The other ids in that file that are
+  absent from main/res/values/ids.xml are unrelated to these layouts
+  and are NOT copied. No name clashes with main/res/values/ids.xml
+  (checked by script 2026-12-09; check/select re-checked 2026-12-10).
+  Upstream anchor 0848ae16 has no leanback ids.xml; these layouts are
+  OKTV-branch-only (TV splits settings into 5 Activities).
+-->
+<resources>
+    <id name="cacheDir" />
+    <id name="cacheDirText" />
+    <id name="check" />
+    <id name="danmuAlpha" />
+    <id name="danmuAlphaText" />
+    <id name="danmuControl" />
+    <id name="danmuControlText" />
+    <id name="danmuLine" />
+    <id name="danmuLineText" />
+    <id name="danmuSize" />
+    <id name="danmuSizeText" />
+    <id name="danmuSpeed" />
+    <id name="danmuSpeedText" />
+    <id name="episodeText" />
+    <id name="fullscreenMenuKey" />
+    <id name="fullscreenMenuKeyText" />
+    <id name="homeButtons" />
+    <id name="homeHistory" />
+    <id name="homeHistoryText" />
+    <id name="homeMenuKey" />
+    <id name="homeMenuKeyText" />
+    <id name="homeSiteLock" />
+    <id name="homeSiteLockText" />
+    <id name="homeUI" />
+    <id name="homeUIText" />
+    <id name="searchUI" />
+    <id name="searchUIText" />
+    <id name="select" />
+    <id name="setLanguage" />
+    <id name="smallWindowBackKey" />
+    <id name="smallWindowBackKeyText" />
+</resources>

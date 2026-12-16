@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@drawable/shape_vod_list" android:layout_width="match_parent" android:layout_height="120.0dp" android:layout_margin="8.0dp" android:foreground="@drawable/shape_vod"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.imageview.ShapeableImageView android:id="@id/image" android:background="@color/black_10" android:layout_width="90.0dp" android:layout_height="match_parent" app:shapeAppearanceOverlay="@style/Vod.Grid.Large" />
+    <com.google.android.material.textview.MaterialTextView android:textSize="12.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/site" android:background="@drawable/shape_vod_site" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="90.0dp" android:singleLine="true" />
+    <androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toEndOf="@id/image">
+        <com.google.android.material.textview.MaterialTextView android:textSize="14.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/name" android:layout_width="match_parent" android:layout_height="0.0dp" android:maxLines="3" android:layout_weight="1.0" />
+        <com.google.android.material.textview.MaterialTextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/remark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:singleLine="true" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</RelativeLayout>

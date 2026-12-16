@@ -1,0 +1,22 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.forcetech'
+
+    // compileSdk 34 (was 36.1): AGP 8.5.2 ceiling; the minorApiLevel DSL
+    // does not exist in AGP 8.5. Forced by Chaquopy 15.0.1 + Python 3.8 +
+    // minSdk 23 (user decision 2026-12-15, RESTORE §9.29).
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 23
+        targetSdk 34 // was 36; library targetSdk aligned to compileSdk 34 (app targetSdk stays 28)
+        ndk { abiFilters "armeabi-v7a" }
+    }
+}
+
+dependencies {
+    implementation project(':catvod')
+}

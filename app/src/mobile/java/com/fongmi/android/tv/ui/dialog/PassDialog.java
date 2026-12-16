@@ -1,0 +1,70 @@
+/*
+ * Restored from upstream anchor FongMi/TV commit 0848ae16a1f99bc1360d285c23df3bfdf63567fe (2026-01-28, 5.1.6/516).
+ * Upstream file: app/src/mobile/java/com/fongmi/android/tv/ui/dialog/PassDialog.java
+ * OKTV 5.1.6 standard branch: baseline is the 5.1.6 APK (com.fongmi.android.tv,
+ * SHA256 76fdb7edfc46cab43a3d6ead66822f97be2e6b06cf15e5bf200395360d372d17).
+ * This file is the upstream 5.1.6 source verbatim, except for this header.
+ * Known APK-vs-upstream differences are listed in RESTORE-5.1.6.md, not
+ * silently patched here. Do NOT merge FongMi/TV 5.9.3 features into it.
+ */
+package com.fongmi.android.tv.ui.dialog;
+
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.viewbinding.ViewBinding;
+
+import com.fongmi.android.tv.databinding.DialogPassBinding;
+import com.fongmi.android.tv.impl.PassCallback;
+import com.fongmi.android.tv.utils.ResUtil;
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+
+public class PassDialog extends BaseDialog {
+
+    private DialogPassBinding binding;
+    private PassCallback callback;
+
+    public static PassDialog create() {
+        return new PassDialog();
+    }
+
+    public void show(FragmentActivity activity) {
+        for (Fragment f : activity.getSupportFragmentManager().getFragments()) if (f instanceof BottomSheetDialogFragment) return;
+        show(activity.getSupportFragmentManager(), null);
+        this.callback = (PassCallback) activity;
+    }
+
+    @Override
+    protected ViewBinding getBinding(@NonNull LayoutInflater inflater, @Nullable ViewGroup container) {
+        return binding = DialogPassBinding.inflate(inflater, container, false);
+    }
+
+    @Override
+    protected void initEvent() {
+        binding.pass.setOnEditorActionListener(this::onDone);
+    }
+
+    private void onPass() {
+        String pass = binding.pass.getText().toString().trim();
+        if (!pass.isEmpty()) callback.setPass(pass);
+        dismiss();
+    }
+
+    private boolean onDone(TextView view, int actionId, KeyEvent event) {
+        if (actionId == EditorInfo.IME_ACTION_DONE) onPass();
+        return true;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        getDialog().getWindow().setLayout(ResUtil.dp2px(250), -1);
+    }
+}

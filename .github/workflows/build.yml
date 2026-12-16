@@ -1,0 +1,168 @@
+# OKTV 5.1.6 — GitHub Actions 自动打包 (added 2026-12-10).
+#
+# 打什么：standard 分支的 5 个 debug APK（矩阵一次跑完），产物按 variant 名上传；
+# 打 tag v* 时再把 5 个 APK 挂到 GitHub Release 上。
+#
+# 触发：
+#   - push 到 standard 分支（仓库默认分支若不叫 standard，把下面 branches 里的
+#     standard 改成实际分支名；release job 的 tag 条件不用改）。
+#   - push tag v*（如 v5.1.6）时同时跑打包 + 发版。
+#   - pull_request 不触发：此分支未接入 PR 流程，需要时再加。
+#
+# 工具链（2026-12-15 按用户选③降级：Chaquopy 15.0.1 + Python 3.8 +
+# 保 minSdk 23，见 RESTORE-5.1.6.md §9.29）：
+#   - JDK：Temurin 17（AGP 8.5.2 要求 JDK 17；本地 JDK 在
+#     ~/workspace/tools/jdk-17.0.21.1+2）。
+#   - Android SDK：API 34 + build-tools 34.0.0（compileSdk 34，AGP 8.5
+#     支持的最高 API；原为 API 36 + build-tools 36.0.0）。
+#   - Gradle：项目里没有 gradlew（无 Gradle wrapper），所以用
+#     gradle/actions/setup-gradle 的 gradle-version 输入安装 Gradle 8.7
+#     （AGP 8.5.2 的最低/默认 Gradle；原为配合 AGP 8.13.2 的 8.13），
+#     然后直接跑 `gradle` 命令，不跑 ./gradlew。以后若补了 wrapper，
+#     把 gradle-version 一行删掉、改回 ./gradlew 即可。
+#   - Python：3.8（Chaquopy pip 装 requirements 与字节码编译需要构建机
+#     Python，src/pip 字节码须与运行时同 minor 版）。ubuntu-latest 现为
+#     Ubuntu 26.04，setup-python 无 3.8 构建，故 build job 固定
+#     ubuntu-24.04（仍有 3.8 构建）+ actions/setup-python 3.8。
+#
+# 产物命名：
+#   - AGP 产出的 APK 文件名是 app-<flavor1>-<flavor2>-<flavor3>-debug.apk，
+#     如 app-mobile-arm64_v8a-fongmi-debug.apk；这里把它重命名为
+#     oktv-5.1.6-<variant-kebab>-debug.apk（如 oktv-5.1.6-mobile-arm64_v8a-fongmi-debug.apk），
+#     artifact 名是 oktv-5.1.6-<Variant>（含 versionName 5.1.6 与 variant 名）。
+#   - variant 名规则见 app/build.gradle：flavor 名按维度顺序
+#     mode, abi, brand 拼接（首个小写、其余首字母大写）+ Debug。
+#
+# 签名：
+#   - debug 包不签名（默认 debug keystore），直接可装。
+#   - release 签名现在没有 CN=Shmx 的 keystore，不要生成、不要写死密钥。
+#     启用方法（见下面注释掉的步骤）：先创建 CN=Shmx keystore，把 base64、
+#     alias、两个密码存为 GitHub Secrets（ANDROID_KEYSTORE_BASE64 /
+#     ANDROID_KEY_ALIAS / ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_PASSWORD），
+#     再在 app/build.gradle 里加读环境变量的 signingConfig，取消下面注释、
+#     把矩阵的 Debug 改成 Release。
+#
+# 已知限制（首次 CI 跑起来后以实际报错为准）：
+#   - armeabi-v7a 预编译 .so 已于 2026-12-12 从 mobile-armeabi_v7a APK
+#     提取到 src/main/jniLibs/armeabi-v7a/（2026-12-15 删 Chaquopy
+#     生成物后为 29 个，arm64-v8a 为 18 个；Chaquopy/Python 运行时 .so
+#     由插件按 ABI 生成），见 app/build.gradle 注释；32 位包 native
+#     库是否齐全以首次 CI 为准。
+#   - 依赖 AAR metadata 风险（2026-12-15 降 compileSdk 34 后）：Material
+#     1.13.0 以 compileSdk 35 / AGP 8.7.3 构建、Media3 1.9.1 为
+#     compileSdk 35 线，check* AAR metadata 任务可能要求更高
+#     compileSdk/AGP 而失败；且代码 import androidx.media3 但无直接
+#     media3 依赖声明。首次 CI 先看这类报错，不要擅自改路线。
+#   - forcetech/tvbus/zlive 的 ndk abiFilters 只有 armeabi-v7a，与 arm64-v8a
+#     flavor 策略冲突，首次构建时看它报不报错。
+#   - 本地没有 Android SDK，也没有跑通过这次构建——workflow 本身未实测，
+#     第一次跑通后按日志修正。
+name: Build APKs
+
+on:
+  push:
+    branches: [standard]
+    tags: ['v*']
+
+jobs:
+  build:
+    name: Build ${{ matrix.variant }}
+    # Pinned to 24.04: setup-python has no Python 3.8 build for Ubuntu
+    # 26.04 (current ubuntu-latest); Chaquopy needs build Python 3.8.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # 5 个有效 variant（Debug）。fongmi 4 个 mode×abi 组合 + hisense 1 个
+        #（leanback + armeabi_v7a；其余 hisense 组合已被 app/build.gradle 里
+        # 的 androidComponents.beforeVariants 禁用，不会出现在矩阵里）。
+        variant:
+          - mobileArm64_v8aFongmiDebug
+          - mobileArmeabi_v7aFongmiDebug
+          - leanbackArm64_v8aFongmiDebug
+          - leanbackArmeabi_v7aFongmiDebug
+          - leanbackArmeabi_v7aHisenseDebug
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Chaquopy 15.0.1 / Python 3.8: pip requirements + bytecode
+      # compilation run on the build machine and need Python 3.8.
+      - name: Set up Python 3.8
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.8'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          yes | sdkmanager --licenses || true
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          # Quotes required: YAML would otherwise read 8.7 as a number.
+          # Gradle 8.7 is AGP 8.5.2's minimum/default version.
+          gradle-version: '8.7'
+
+      # --- Release signing (NOT enabled yet) ---
+      # The CN=Shmx release keystore does not exist yet. Do NOT generate one
+      # here and do NOT hardcode any key material. To enable:
+      #   1. Create the keystore locally (CN=Shmx) and base64-encode it.
+      #   2. Store ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS /
+      #      ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_PASSWORD as GitHub Secrets.
+      #   3. Add a signingConfig in app/build.gradle that reads those values
+      #      from environment variables (see the TODO in defaultConfig).
+      #   4. Uncomment the decode step below and change the matrix variant
+      #      names from *Debug to *Release.
+      # - name: Decode release keystore
+      #   run: echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > release.keystore
+      #   env:
+      #     ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+
+      - name: Build ${{ matrix.variant }}
+        run: gradle assemble${{ matrix.variant }} --stacktrace
+
+      - name: Rename APK
+        run: |
+          apk=$(ls app/build/outputs/apk/**/debug/*.apk | head -n 1)
+          kebab=$(echo "${{ matrix.variant }}" | sed -E 's/([A-Z])/-\L\1/g; s/^-//')
+          mkdir -p dist
+          cp "$apk" "dist/oktv-5.1.6-${kebab}.apk"
+          ls -la dist/
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: oktv-5.1.6-${{ matrix.variant }}
+          path: dist/*.apk
+          if-no-files-found: error
+
+  release:
+    name: Attach APKs to Release
+    needs: build
+    # Only on version tags (v*). A plain push to standard only uploads artifacts.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all APK artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          generate_release_notes: true

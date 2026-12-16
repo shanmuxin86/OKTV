@@ -1,0 +1,105 @@
+/*
+ * Restored from upstream anchor FongMi/TV commit 0848ae16a1f99bc1360d285c23df3bfdf63567fe (2026-01-28, 5.1.6/516).
+ * Upstream file: app/src/leanback/java/com/fongmi/android/tv/ui/dialog/LiveDialog.java
+ * OKTV 5.1.6 standard branch: baseline is the 5.1.6 APK (com.fongmi.android.tv,
+ * SHA256 76fdb7edfc46cab43a3d6ead66822f97be2e6b06cf15e5bf200395360d372d17).
+ * This file is the upstream 5.1.6 source verbatim, except for this header.
+ * Known APK-vs-upstream differences are listed in RESTORE-5.1.6.md, not
+ * silently patched here. Do NOT merge FongMi/TV 5.9.3 features into it.
+ */
+package com.fongmi.android.tv.ui.dialog;
+
+import android.app.Activity;
+import android.view.LayoutInflater;
+import android.view.WindowManager;
+
+import androidx.appcompat.app.AlertDialog;
+
+import com.fongmi.android.tv.api.config.LiveConfig;
+import com.fongmi.android.tv.bean.Live;
+import com.fongmi.android.tv.databinding.DialogLiveBinding;
+import com.fongmi.android.tv.impl.LiveCallback;
+import com.fongmi.android.tv.ui.adapter.LiveAdapter;
+import com.fongmi.android.tv.ui.custom.SpaceItemDecoration;
+import com.fongmi.android.tv.utils.ResUtil;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+public class LiveDialog implements LiveAdapter.OnClickListener {
+
+    private final DialogLiveBinding binding;
+    private final LiveCallback callback;
+    private final LiveAdapter adapter;
+    private final AlertDialog dialog;
+
+    public static LiveDialog create(Activity activity) {
+        return new LiveDialog(activity);
+    }
+
+    private LiveDialog(Activity activity) {
+        this.adapter = new LiveAdapter(this);
+        this.callback = (LiveCallback) activity;
+        this.binding = DialogLiveBinding.inflate(LayoutInflater.from(activity));
+        this.dialog = new MaterialAlertDialogBuilder(activity).setView(binding.getRoot()).create();
+    }
+
+    public LiveDialog action() {
+        adapter.setAction(true);
+        return this;
+    }
+
+    public void show() {
+        setRecyclerView();
+        setDialog();
+    }
+
+    private void setRecyclerView() {
+        binding.recycler.setAdapter(adapter);
+        binding.recycler.setHasFixedSize(true);
+        binding.recycler.setItemAnimator(null);
+        binding.recycler.addItemDecoration(new SpaceItemDecoration(1, 16));
+        binding.recycler.post(() -> binding.recycler.scrollToPosition(LiveConfig.getHomeIndex()));
+    }
+
+    private void setDialog() {
+        if (adapter.getItemCount() == 0) return;
+        WindowManager.LayoutParams params = dialog.getWindow().getAttributes();
+        params.width = (int) (ResUtil.getScreenWidth() * 0.4f);
+        dialog.getWindow().setAttributes(params);
+        dialog.getWindow().setDimAmount(0);
+        dialog.show();
+    }
+
+    @Override
+    public void onItemClick(Live item) {
+        callback.setLive(item);
+        dialog.dismiss();
+    }
+
+    @Override
+    public void onBootClick(int position, Live item) {
+        item.boot(!item.isBoot()).save();
+        adapter.notifyItemChanged(position);
+    }
+
+    @Override
+    public void onPassClick(int position, Live item) {
+        item.pass(!item.isPass()).save();
+        adapter.notifyItemChanged(position);
+    }
+
+    @Override
+    public boolean onBootLongClick(Live item) {
+        boolean result = !item.isBoot();
+        for (Live live : LiveConfig.get().getLives()) live.boot(result).save();
+        adapter.notifyItemRangeChanged(0, adapter.getItemCount());
+        return true;
+    }
+
+    @Override
+    public boolean onPassLongClick(Live item) {
+        boolean result = !item.isPass();
+        for (Live live : LiveConfig.get().getLives()) live.pass(result).save();
+        adapter.notifyItemRangeChanged(0, adapter.getItemCount());
+        return true;
+    }
+}

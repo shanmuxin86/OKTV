@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OKTV 5.1.6: restored verbatim from leanback-arm64_v8a 5.1.6 APK (SHA256 72f3c129...) apktool 3.0.3 decoded tree, 2026-12-10. Only this comment added; body byte-identical to the decoded file. Upstream anchor 0848ae16 has no leanback dialog_*/adapter_* layouts for these Setting dialogs (TV settings dialogs are OKTV-branch-only). -->
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/select" android:background="@drawable/selector_text" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <TextView android:textSize="18.0sp" android:textColor="@color/text" android:ellipsize="marquee" android:gravity="center" android:id="@id/text" android:layout_width="0.0dp" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="1.0" />
+        <com.google.android.material.checkbox.MaterialCheckBox android:enabled="false" android:id="@id/check" android:focusable="false" android:focusableInTouchMode="false" android:clickable="false" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginStart="12.0dp" android:buttonTint="@color/white" />
+    </LinearLayout>
+    <ImageView android:id="@id/down" android:background="@drawable/selector_text" android:padding="8.0dp" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginLeft="10.0dp" android:src="@drawable/ic_action_down" />
+    <ImageView android:id="@id/up" android:background="@drawable/selector_text" android:padding="8.0dp" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="40.0dp" android:layout_height="40.0dp" android:layout_marginLeft="10.0dp" android:src="@drawable/ic_action_up" />
+</LinearLayout>

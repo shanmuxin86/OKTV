@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@id/toolbar" android:layout_width="match_parent" android:layout_height="?actionBarSize" app:menu="@menu/menu_collect" app:navigationIconTint="@android:color/white" app:titleTextAppearance="@style/ToolbarTextAppearance" />
+    <androidx.appcompat.widget.LinearLayoutCompat android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.fongmi.android.tv.ui.custom.CustomRecyclerView android:id="@id/collect" android:paddingBottom="8.0dp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="128.0dp" android:layout_height="match_parent" android:layout_marginTop="-8.0dp" android:overScrollMode="never" android:paddingStart="6.0dp" android:paddingEnd="0.0dp" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/recycler" android:paddingBottom="8.0dp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="-8.0dp" android:overScrollMode="never" android:paddingStart="0.0dp" android:paddingEnd="6.0dp" app:layoutManager="androidx.recyclerview.widget.GridLayoutManager" app:spanCount="2" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</androidx.appcompat.widget.LinearLayoutCompat>
