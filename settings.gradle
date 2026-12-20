@@ -28,6 +28,9 @@ dependencyResolutionManagement {
         google()
         flatDir { dirs "$rootDir/app/libs" }
         maven { url "https://jitpack.io" }
+        // DanmakuFlameMaster 0.9.25 was published to jcenter only, which is
+        // shut down; the Aliyun jcenter mirror still serves it (CI round 7).
+        maven { url "https://maven.aliyun.com/repository/jcenter" }
         maven {
             url "http://4thline.org/m2"
             allowInsecureProtocol = true

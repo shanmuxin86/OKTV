@@ -226,6 +226,13 @@ dependencies {
     implementation(libs.jetty.servlet) { exclude group: 'org.eclipse.jetty.orbit', module: 'javax.servlet' }
     implementation libs.cling.core
     implementation libs.cling.support
+    // Upstream vendored these as app/libs AARs (not in git); public builds:
+    // DanmakuFlameMaster (Apache-2.0) via Aliyun jcenter mirror, DLNA-Cast
+    // dmc/dmr via JitPack. NOTE: DLNA-Cast repo has no license file;
+    // replace or get permission before community release.
+    implementation 'com.github.ctiao:DanmakuFlameMaster:0.9.25'
+    implementation 'com.github.devin1014.DLNA-Cast:dmc:v2.0.0'
+    implementation 'com.github.devin1014.DLNA-Cast:dmr:v2.0.0'
     implementation libs.eventbus
     implementation libs.nanohttpd
     implementation(libs.simplexml) { exclude group: 'stax', module: 'stax-api' exclude group: 'xpp3', module: 'xpp3' }
