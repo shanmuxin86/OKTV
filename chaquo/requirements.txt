@@ -1,7 +1,12 @@
-lxml
-ujson
-pyquery
-requests
-cachetools
-pycryptodome
-beautifulsoup4
+# Pinned for Python 3.8 (Chaquopy 15.0.1). Unpinned, pip resolved
+# pyquery 2.1.0 which needs cssselect>=1.5.0, unavailable on cp38
+# (cssselect tops out at 1.2.0 there) and broke CI round 6.
+# Chaquopy wheels carry post-release suffixes (e.g. lxml 4.6.3-0),
+# so those three use prefix pins.
+lxml==4.6.*
+ujson==1.35.*
+pyquery==2.0.1
+requests==2.32.4
+cachetools==5.5.2
+pycryptodome==3.9.*
+beautifulsoup4==4.12.3
