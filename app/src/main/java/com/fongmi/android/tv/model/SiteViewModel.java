@@ -199,7 +199,7 @@ public class SiteViewModel extends ViewModel {
         execute(download, () -> fetchPlayer(key, flag, id));
     }
 
-    private Result fetchPlayer(String key, String flag, String id) throws IOException {
+    private Result fetchPlayer(String key, String flag, String id) throws Exception {
         Source.get().stop();
         Site site = VodConfig.get().getSite(key);
         SpiderDebug.log("player", "key=%s,flag=%s,id=%s", key, flag, id);

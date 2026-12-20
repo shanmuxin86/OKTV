@@ -158,7 +158,8 @@ public class Players implements Player.Listener, ParseCallback {
         if (BuildConfig.DEBUG) exoPlayer.addAnalyticsListener(new EventLogger());
         exoPlayer.setAudioAttributes(AudioAttributes.DEFAULT, true);
         exoPlayer.setHandleAudioBecomingNoisy(true);
-        view.setRender(Setting.getRender());
+        // TODO modified-Media3: PlayerView.setRender(int) absent in public 1.4.1; render mode shim pending fork route.
+        // view.setRender(Setting.getRender());
         exoPlayer.setPlayWhenReady(true);
         exoPlayer.addListener(this);
         view.setPlayer(exoPlayer);

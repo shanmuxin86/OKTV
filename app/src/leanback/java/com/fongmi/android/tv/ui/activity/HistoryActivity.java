@@ -117,7 +117,7 @@ public class HistoryActivity extends BaseActivity {
 
     // OKTV: dex Q3.a case 19 删除分支 + RunnableC0558j——点按删除时先让 toolbar
     // 删除按钮失焦，删除提交完成 100ms 后再恢复可获焦；仅供 HistoryAdapter 调用。
-    void setDeleteFocusable(boolean focusable) {
+    public void setDeleteFocusable(boolean focusable) {
         mBinding.delete.setFocusable(focusable);
     }
 

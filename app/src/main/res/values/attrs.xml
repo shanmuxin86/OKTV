@@ -1811,4 +1811,10 @@
     <attr name="zxing_viewfinder_laser" format="color" />
     <attr name="zxing_viewfinder_laser_visibility" format="boolean" />
     <attr name="zxing_viewfinder_mask" format="color" />
+    <declare-styleable name="CustomRecyclerView">
+        <attr name="android:minWidth" />
+        <attr name="android:minHeight" />
+        <attr name="maxWidth" format="dimension" />
+        <attr name="maxHeight" format="dimension" />
+    </declare-styleable>
 </resources>
