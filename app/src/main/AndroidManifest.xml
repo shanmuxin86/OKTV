@@ -17,6 +17,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ScopedStorage">
 
+    <!-- DLNA-Cast dmc/dmr declare minSdk 24; app keeps minSdk 23
+         (chaquopy route 3 decision). DLNA on API 23 may crash if it
+         calls API 24 methods; casting only, accepted 2026-12-21. -->
+    <uses-sdk tools:overrideLibrary="com.android.cast.dlna.dmc,com.android.cast.dlna.dmr" />
+
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
