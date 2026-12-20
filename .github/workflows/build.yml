@@ -134,14 +134,21 @@ jobs:
       - name: Build ${{ matrix.variant }}
         # On failure, surface key Gradle error lines as ::error::
         # annotations so they are visible on the public run page
-        # without opening the (sign-in-only) job log.
+        # without opening the (sign-in-only) job log. Root-cause
+        # lines first (aapt2 "path:line: error: ...", "Caused by:"),
+        # pure stack-trace lines filtered out -- round 3 (run
+        # 49929254117) showed only stack frames because the old
+        # grep anchored "error:" to line start and the tail dump
+        # was all "at ..." frames.
         run: |
           set -o pipefail
           gradle assemble${{ matrix.variant }} --stacktrace 2>&1 | tee build.log || {
-            echo "::error::Build ${{ matrix.variant }} failed; key error lines follow"
-            grep -E '^(e:|error:|FAILURE:|What went wrong:|Execution failed|> Task .* FAILED)' build.log | head -n 30 | while IFS= read -r line; do echo "::error::${line:0:500}"; done
-            echo "::error::--- last 20 lines of build log ---"
-            tail -n 20 build.log | while IFS= read -r line; do echo "::error::${line:0:500}"; done
+            esc() { printf '%s' "$1" | sed 's/%/%25/g'; }
+            echo "::error::Build ${{ matrix.variant }} failed; root cause first"
+            grep -E 'error:|Caused by:' build.log | grep -vE '^[[:space:]]*at ' | head -n 1 | while IFS= read -r line; do echo "::error::ROOT CAUSE: $(esc "${line:0:500}")"; done
+            grep -E 'error:|Caused by:|FAILURE:|What went wrong:|Execution failed|> Task .* FAILED|^> ' build.log | grep -vE '^[[:space:]]*at |^[[:space:]]*\.\.\. [0-9]+ more' | awk '!seen[$0]++' | head -n 30 | while IFS= read -r line; do echo "::error::$(esc "${line:0:500}")"; done
+            echo "::error::--- last non-stack lines of build log ---"
+            grep -vE '^[[:space:]]*at |^[[:space:]]*\.\.\. [0-9]+ more' build.log | tail -n 10 | while IFS= read -r line; do echo "::error::$(esc "${line:0:500}")"; done
             exit 1
           }
 

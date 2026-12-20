@@ -131,6 +131,11 @@ android {
     }
 
     compileOptions {
+        // Required by :catvod/:quickjs/:thunder/:hook, whose AAR metadata
+        // declares coreLibraryDesugaringEnabled=true; without this the
+        // check<Variant>DebugAarMetadata task fails. Verbatim from upstream
+        // anchor 0848ae16 app/build.gradle (dropped in restoration, CI round 4).
+        coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }

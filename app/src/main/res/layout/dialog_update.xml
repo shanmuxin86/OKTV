@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24.0dp" android:paddingEnd="24.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
-        <TextView android:textSize="14.0sp" android:textColor="?android:textColorPrimary" android:id="@id/desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingExtra="8.0dp" android:letterSpacing="0.02" />
-    </androidx.core.widget.NestedScrollView>
-</LinearLayout>
