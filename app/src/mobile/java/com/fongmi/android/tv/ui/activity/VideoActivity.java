@@ -151,6 +151,7 @@ public class VideoActivity extends BaseActivity implements Clock.Callback, Custo
     private Players mPlayers;
     private boolean fullscreen;
     private boolean suppressRotateEnter;
+    private boolean dirLocked;
     private boolean audioOnly;
     private boolean initAuto;
     private boolean autoMode;
@@ -830,8 +831,27 @@ public class VideoActivity extends BaseActivity implements Clock.Callback, Custo
             enterFullscreen();
             return;
         }
-        setRotate(!isRotate());
-        setRequestedOrientation(ResUtil.isLand(this) ? ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        if (mPlayers.isPortrait()) {
+            setRotate(!isRotate());
+            setRequestedOrientation(ResUtil.isLand(this) ? ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+            return;
+        }
+        // Landscape video: toggle between free sensor landscape (both
+        // directions follow the hand) and locking the current direction.
+        dirLocked = !dirLocked;
+        if (dirLocked) {
+            int rotation = getWindowManager().getDefaultDisplay().getRotation();
+            setRequestedOrientation(rotation == android.view.Surface.ROTATION_270 ? ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE : ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+            Notify.show("方向已锁定");
+        } else {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+            Notify.show("自由旋转");
+        }
+        checkRotateImg();
+    }
+
+    private void checkRotateImg() {
+        mBinding.control.right.rotate.setImageResource(dirLocked ? R.drawable.ic_control_lock_on : R.drawable.ic_control_rotate);
     }
 
     private void onTrack(View view) {
@@ -978,6 +998,8 @@ public class VideoActivity extends BaseActivity implements Clock.Callback, Custo
     private void enterFullscreen() {
         if (isFullscreen()) return;
         suppressRotateEnter = false;
+        dirLocked = false;
+        checkRotateImg();
         setFullscreen(true);
         if (isLand() && !mPlayers.isPortrait()) setTransition();
         mBinding.video.setLayoutParams(new RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.MATCH_PARENT));
@@ -999,6 +1021,8 @@ public class VideoActivity extends BaseActivity implements Clock.Callback, Custo
         // FULL_USER (not locked portrait) so the system rotate button can
         // offer landscape again; latch prevents instant re-enter while the
         // phone is still held landscape after a manual exit.
+        dirLocked = false;
+        checkRotateImg();
         suppressRotateEnter = ResUtil.isLand(this);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_USER);
         mBinding.episode.postDelayed(() -> mBinding.episode.scrollToPosition(mEpisodeAdapter.getPosition()), 100);
