@@ -28,8 +28,8 @@
 # 产物命名：
 #   - AGP 产出的 APK 文件名是 app-<flavor1>-<flavor2>-<flavor3>-debug.apk，
 #     如 app-mobile-arm64_v8a-fongmi-debug.apk；这里把它重命名为
-#     oktv-5.1.6-<variant-kebab>-debug.apk（如 oktv-5.1.6-mobile-arm64_v8a-fongmi-debug.apk），
-#     artifact 名是 oktv-5.1.6-<Variant>（含 versionName 5.1.6 与 variant 名）。
+#     oktv-v5.1.6-<variant-kebab>-debug.apk（如 oktv-v5.1.6-mobile-arm64_v8a-fongmi-debug.apk），
+#     artifact 名是 oktv-v5.1.6-<Variant>（含 versionName 5.1.6 与 variant 名）。
 #   - variant 名规则见 app/build.gradle：flavor 名按维度顺序
 #     mode, abi, brand 拼接（首个小写、其余首字母大写）+ Debug。
 #
@@ -157,13 +157,13 @@ jobs:
           apk=$(ls app/build/outputs/apk/**/debug/*.apk | head -n 1)
           kebab=$(echo "${{ matrix.variant }}" | sed -E 's/([A-Z])/-\L\1/g; s/^-//')
           mkdir -p dist
-          cp "$apk" "dist/oktv-5.1.6-${kebab}.apk"
+          cp "$apk" "dist/oktv-v5.1.6-${kebab}.apk"
           ls -la dist/
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
-          name: oktv-5.1.6-${{ matrix.variant }}
+          name: oktv-v5.1.6-${{ matrix.variant }}
           path: dist/*.apk
           if-no-files-found: error
 
