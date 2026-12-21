@@ -124,8 +124,21 @@ android {
         }
     }
 
+    signingConfigs {
+        // Fixed debug keystore in repo (user decision 2026-12-21) so CI
+        // builds share one signature and can overlay-install. Debug only;
+        // formal CN=Shmx release signing via Secrets comes later.
+        debug {
+            storeFile file('../debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
     buildTypes {
         debug {
+            signingConfig signingConfigs.debug
             minifyEnabled = false
         }
         release {
