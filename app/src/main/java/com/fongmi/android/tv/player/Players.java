@@ -28,6 +28,9 @@ import android.support.v4.media.session.MediaControllerCompat;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
 import android.text.TextUtils;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -158,12 +161,38 @@ public class Players implements Player.Listener, ParseCallback {
         if (BuildConfig.DEBUG) exoPlayer.addAnalyticsListener(new EventLogger());
         exoPlayer.setAudioAttributes(AudioAttributes.DEFAULT, true);
         exoPlayer.setHandleAudioBecomingNoisy(true);
-        // TODO modified-Media3: PlayerView.setRender(int) absent in public 1.4.1; render mode shim pending fork route.
-        // view.setRender(Setting.getRender());
         exoPlayer.setPlayWhenReady(true);
         exoPlayer.addListener(this);
         view.setPlayer(exoPlayer);
+        applyRenderMode(view);
         this.view = view;
+    }
+
+    // Public-API replacement for modified-Media3 PlayerView.setRender(int):
+    // layouts use surface_view; Texture mode swaps in a TextureView sibling
+    // inside PlayerView's content frame and points the player at it.
+    private void applyRenderMode(PlayerView view) {
+        View surface = view.getVideoSurfaceView();
+        if (surface == null || !(surface.getParent() instanceof ViewGroup)) return;
+        ViewGroup parent = (ViewGroup) surface.getParent();
+        View tagged = parent.findViewWithTag("oktv_texture");
+        if (Setting.getRender() == 1) {
+            TextureView texture;
+            if (tagged instanceof TextureView) {
+                texture = (TextureView) tagged;
+            } else {
+                texture = new TextureView(view.getContext());
+                texture.setTag("oktv_texture");
+                texture.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                parent.addView(texture, parent.indexOfChild(surface) + 1);
+            }
+            surface.setVisibility(View.GONE);
+            texture.setVisibility(View.VISIBLE);
+            exoPlayer.setVideoTextureView(texture);
+        } else {
+            if (tagged != null) parent.removeView(tagged);
+            surface.setVisibility(View.VISIBLE);
+        }
     }
 
     public void setDanmakuView(DanmakuView view) {
