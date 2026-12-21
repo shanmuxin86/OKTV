@@ -162,6 +162,12 @@ androidComponents {
     }
 }
 
+// Legacy com.android.support 24.2.1 (transitive via DanmakuFlameMaster)
+// duplicates AndroidX core/media classes; AndroidX supersedes it.
+configurations.configureEach {
+    exclude group: 'com.android.support'
+}
+
 dependencies {
     // Pinned to the upstream anchor FongMi/TV 0848ae16 (2026-01-28, 5.1.6/516),
     // app/build.gradle dependencies verbatim (versions in gradle/libs.versions.toml).
