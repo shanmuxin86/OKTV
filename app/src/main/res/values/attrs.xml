@@ -1814,7 +1814,7 @@
     <declare-styleable name="CustomRecyclerView">
         <attr name="android:minWidth" />
         <attr name="android:minHeight" />
-        <attr name="maxWidth" format="dimension" />
-        <attr name="maxHeight" format="dimension" />
+        <attr name="maxWidth" />
+        <attr name="maxHeight" />
     </declare-styleable>
 </resources>
