@@ -150,6 +150,7 @@ public class VideoActivity extends BaseActivity implements Clock.Callback, Custo
     private History mHistory;
     private Players mPlayers;
     private boolean fullscreen;
+    private boolean suppressRotateEnter;
     private boolean audioOnly;
     private boolean initAuto;
     private boolean autoMode;
@@ -976,6 +977,7 @@ public class VideoActivity extends BaseActivity implements Clock.Callback, Custo
 
     private void enterFullscreen() {
         if (isFullscreen()) return;
+        suppressRotateEnter = false;
         setFullscreen(true);
         if (isLand() && !mPlayers.isPortrait()) setTransition();
         mBinding.video.setLayoutParams(new RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.MATCH_PARENT));
@@ -992,7 +994,11 @@ public class VideoActivity extends BaseActivity implements Clock.Callback, Custo
         if (!isFullscreen()) return;
         setFullscreen(false);
         if (isLand() && !mPlayers.isPortrait()) setTransition();
-        setRequestedOrientation(isPort() ? ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_FULL_USER);
+        // FULL_USER (not locked portrait) so the system rotate button can
+        // offer landscape again; latch prevents instant re-enter while the
+        // phone is still held landscape after a manual exit.
+        suppressRotateEnter = ResUtil.isLand(this);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_USER);
         mBinding.episode.postDelayed(() -> mBinding.episode.scrollToPosition(mEpisodeAdapter.getPosition()), 100);
         mBinding.control.title.setVisibility(View.INVISIBLE);
         mBinding.video.setLayoutParams(mFrameParams);
@@ -1710,8 +1716,9 @@ public class VideoActivity extends BaseActivity implements Clock.Callback, Custo
         super.onConfigurationChanged(newConfig);
         // Orientation change is user intent whether from sensor auto-rotate
         // or the system rotate button; do not gate on ACCELEROMETER_ROTATION.
+        if (newConfig.orientation == Configuration.ORIENTATION_PORTRAIT) suppressRotateEnter = false;
         if (isPort() && newConfig.orientation == Configuration.ORIENTATION_PORTRAIT && !isRotate() && !isLock()) exitFullscreen();
-        if (isPort() && newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE && !isLock()) enterFullscreen();
+        if (isPort() && newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE && !isLock() && !suppressRotateEnter) enterFullscreen();
         if (isFullscreen()) Util.hideSystemUI(this);
     }
 
