@@ -166,6 +166,11 @@ androidComponents {
 // duplicates AndroidX core/media classes; AndroidX supersedes it.
 configurations.configureEach {
     exclude group: 'com.android.support'
+    // DLNA-Cast/jetty orbit-packaged servlet API has an artifact type AGP
+    // cannot consume; substitute the standard servlet API jar.
+    resolutionStrategy.dependencySubstitution {
+        substitute module('org.eclipse.jetty.orbit:javax.servlet') using module('javax.servlet:javax.servlet-api:3.1.0')
+    }
 }
 
 dependencies {
