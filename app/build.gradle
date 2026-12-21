@@ -116,6 +116,13 @@ android {
         viewBinding = true
     }
 
+    packaging {
+        resources {
+            // Multi-release jar metadata duplicated across okhttp/bcprov/jspecify.
+            excludes += ['META-INF/versions/**']
+        }
+    }
+
     buildTypes {
         debug {
             minifyEnabled = false
