@@ -10,7 +10,7 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.fongmi.android.tv"
+        applicationId "com.okfongmi.android.tv" // ok prefix (user 2026-12-21): co-install with original 5.1.6
         minSdk 23
         targetSdk 28
         versionCode 516
@@ -90,7 +90,7 @@ android {
         }
         fongmi {
             dimension "brand"
-            // Default brand: applicationId stays com.fongmi.android.tv
+            // Default brand: applicationId com.okfongmi.android.tv
             // (defaultConfig). Nothing to override here.
         }
         hisense {
