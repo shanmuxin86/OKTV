@@ -167,6 +167,16 @@ jobs:
           path: dist/*.apk
           if-no-files-found: error
 
+      # Room generates app/schemas/.../36.json during compile; upload it
+      # once so it can be committed back verbatim (never hand-written).
+      - name: Upload Room schemas
+        if: matrix.variant == 'mobileArm64_v8aFongmiDebug'
+        uses: actions/upload-artifact@v7
+        with:
+          name: room-schemas
+          path: app/schemas/**
+          if-no-files-found: warn
+
   release:
     name: Attach APKs to Release
     needs: build
